@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using ResumeBuilder.Web.Data; // Убедись, что этот namespace совпадает с папкой Data
 using Microsoft.Extensions.DependencyInjection; // Для CreateScope / GetRequiredService
@@ -16,6 +17,13 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Регистрация сервисов MVC
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/Login";
+    });
 
 var app = builder.Build();
 
@@ -54,6 +62,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

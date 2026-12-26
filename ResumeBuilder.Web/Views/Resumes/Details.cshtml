@@ -1,0 +1,62 @@
+@model ResumeBuilder.Web.Models.Resume
+@{
+    ViewData["Title"] = "Просмотр резюме";
+}
+
+<h1>Резюме: @Model.Title</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Название должности</dt>
+    <dd class="col-sm-9">@Model.Title</dd>
+
+    <dt class="col-sm-3">ФИО</dt>
+    <dd class="col-sm-9">@Model.FullName</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Телефон</dt>
+    <dd class="col-sm-9">@Model.Phone</dd>
+
+    <dt class="col-sm-3">Краткий опыт</dt>
+    <dd class="col-sm-9">@Model.ExperienceText</dd>
+
+    @if (Model.User != null)
+    {
+        <dt class="col-sm-3">Пользователь</dt>
+        <dd class="col-sm-9">@Model.User.Email</dd>
+    }
+</dl>
+
+@if (Model.Experiences != null && Model.Experiences.Any())
+{
+    <h4>Опыт работы</h4>
+    <ul>
+        @foreach (var exp in Model.Experiences)
+        {
+            <li>
+                <strong>@exp.Company</strong> — @exp.Position
+                <br />
+                @exp.Description
+            </li>
+        }
+    </ul>
+}
+
+@if (Model.Skills != null && Model.Skills.Any())
+{
+    <h4>Навыки</h4>
+    <ul>
+        @foreach (var skill in Model.Skills)
+        {
+            <li>@skill.Name — уровень @skill.Level</li>
+        }
+    </ul>
+}
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редактировать</a>
+    <a asp-action="DownloadPdf" asp-route-id="@Model.Id" class="btn btn-success" target="_blank">📄 Скачать PDF</a>
+    <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+</div>
