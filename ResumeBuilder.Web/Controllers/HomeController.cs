@@ -15,7 +15,14 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        return View();
+        // Если пользователь авторизован — сразу в список резюме
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            return RedirectToAction("Index", "Resumes");
+        }
+
+        // Если не авторизован — на страницу входа
+        return RedirectToAction("Login", "Account");
     }
 
     public IActionResult Privacy()
