@@ -1,3 +1,4 @@
+# Configuration for Resume Builder Practice (Variant 28)
 version: '3.8'
 
 services:
@@ -8,18 +9,19 @@ services:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
     ports:
-      - "5432:5432"
+      - "5433:5432"  # <-- ИЗМЕНЕНО: 5433 снаружи, чтобы не конфликтовать с локальным Postgres.app
     volumes:
       - pgdata:/var/lib/postgresql/data
 
   web:
     build: .
     ports:
-      - "8080:8080"
+      - "5212:8080"  # <-- ИЗМЕНЕНО: 5212 снаружи (как у тебя локально), 8080 внутри контейнера
     depends_on:
       - db
     environment:
       - ConnectionStrings__DefaultConnection=Host=db;Database=resume_db;Username=user;Password=password
+      - ASPNETCORE_ENVIRONMENT=Development
 
 volumes:
   pgdata:
